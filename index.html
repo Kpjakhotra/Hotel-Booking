@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel & Restaurant Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🏨 StayDine</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#restaurant">Restaurant</a>
+            <a href="#book-room">Book Room</a>
+            <a href="#book-table">Book Table</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Welcome to StayDine Hotel & Restaurant</h1>
+        <p>Comfortable rooms and delicious food at affordable prices</p>
+        <div class="hero-buttons">
+            <a href="#book-room" class="btn">Book a Room</a>
+            <a href="#book-table" class="btn btn-outline">Reserve a Table</a>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="section">
+        <h2>Our Rooms</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="card-img">🛏️</div>
+                <h3>Standard Room</h3>
+                <p>AC, TV, WiFi, attached bathroom</p>
+                <p class="price">₹1,500 / night</p>
+                <a href="#book-room" class="btn small">Book Now</a>
+            </div>
+            <div class="card">
+                <div class="card-img">🛏️🛏️</div>
+                <h3>Deluxe Room</h3>
+                <p>King bed, AC, TV, WiFi, minibar</p>
+                <p class="price">₹2,500 / night</p>
+                <a href="#book-room" class="btn small">Book Now</a>
+            </div>
+            <div class="card">
+                <div class="card-img">👑</div>
+                <h3>Suite</h3>
+                <p>Living area, king bed, premium amenities</p>
+                <p class="price">₹4,500 / night</p>
+                <a href="#book-room" class="btn small">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Section -->
+    <section id="restaurant" class="section gray-bg">
+        <h2>Our Restaurant</h2>
+        <p class="section-desc">We serve Indian, Chinese, and Continental cuisine. Fresh ingredients, tasty food!</p>
+        <div class="cards">
+            <div class="card">
+                <div class="card-img">🍛</div>
+                <h3>Indian Thali</h3>
+                <p>Dal, sabzi, roti, rice, salad, sweet</p>
+                <p class="price">₹250</p>
+            </div>
+            <div class="card">
+                <div class="card-img">🍜</div>
+                <h3>Chinese Combo</h3>
+                <p>Noodles, manchurian, fried rice, soup</p>
+                <p class="price">₹300</p>
+            </div>
+            <div class="card">
+                <div class="card-img">🍕</div>
+                <h3>Continental Platter</h3>
+                <p>Pasta, garlic bread, grilled chicken, salad</p>
+                <p class="price">₹400</p>
+            </div>
+            <div class="card">
+                <div class="card-img">🥤</div>
+                <h3>Beverages</h3>
+                <p>Tea, coffee, juice, milkshake, lassi</p>
+                <p class="price">₹50 - ₹150</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Booking Form -->
+    <section id="book-room" class="section">
+        <h2>Book a Room</h2>
+        <form id="roomBookingForm" class="booking-form">
+            <div class="form-group">
+                <label for="room-name">Full Name</label>
+                <input type="text" id="room-name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="room-email">Email</label>
+                <input type="email" id="room-email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="room-phone">Phone Number</label>
+                <input type="tel" id="room-phone" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+                <label for="room-type">Room Type</label>
+                <select id="room-type" required>
+                    <option value="">-- Select Room --</option>
+                    <option value="standard">Standard Room - ₹1,500/night</option>
+                    <option value="deluxe">Deluxe Room - ₹2,500/night</option>
+                    <option value="suite">Suite - ₹4,500/night</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="checkin">Check-in Date</label>
+                    <input type="date" id="checkin" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout">Check-out Date</label>
+                    <input type="date" id="checkout" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="room-guests">Number of Guests</label>
+                <input type="number" id="room-guests" min="1" max="4" value="1" required>
+            </div>
+            <div class="form-group">
+                <label for="room-requests">Special Requests</label>
+                <textarea id="room-requests" placeholder="Any special requests..." rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn">Submit Booking</button>
+        </form>
+        <div id="room-confirmation" class="confirmation" style="display:none;"></div>
+    </section>
+
+    <!-- Table Booking Form -->
+    <section id="book-table" class="section gray-bg">
+        <h2>Reserve a Table</h2>
+        <form id="tableBookingForm" class="booking-form">
+            <div class="form-group">
+                <label for="table-name">Full Name</label>
+                <input type="text" id="table-name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="table-phone">Phone Number</label>
+                <input type="tel" id="table-phone" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+                <label for="table-date">Reservation Date</label>
+                <input type="date" id="table-date" required>
+            </div>
+            <div class="form-group">
+                <label for="table-time">Reservation Time</label>
+                <select id="table-time" required>
+                    <option value="">-- Select Time --</option>
+                    <option value="12:00">12:00 PM (Lunch)</option>
+                    <option value="13:00">1:00 PM (Lunch)</option>
+                    <option value="14:00">2:00 PM (Lunch)</option>
+                    <option value="19:00">7:00 PM (Dinner)</option>
+                    <option value="20:00">8:00 PM (Dinner)</option>
+                    <option value="21:00">9:00 PM (Dinner)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="table-guests">Number of Guests</label>
+                <input type="number" id="table-guests" min="1" max="20" value="2" required>
+            </div>
+            <div class="form-group">
+                <label for="table-requests">Special Requests</label>
+                <textarea id="table-requests" placeholder="Birthday, anniversary, dietary needs..." rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn">Reserve Table</button>
+        </form>
+        <div id="table-confirmation" class="confirmation" style="display:none;"></div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">🏨<br>Hotel Front</div>
+            <div class="gallery-item">🛋️<br>Lobby</div>
+            <div class="gallery-item">🛏️<br>Room</div>
+            <div class="gallery-item">🍽️<br>Restaurant</div>
+            <div class="gallery-item">🏊<br>Pool</div>
+            <div class="gallery-item">🌿<br>Garden</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section gray-bg">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <div>
+                <h3>📍 Address</h3>
+                <p>123 Main Road, Near City Center<br>Ahmedabad, Gujarat - 380001</p>
+            </div>
+            <div>
+                <h3>📞 Phone</h3>
+                <p>+91 98765 43210<br>+91 79 1234 5678</p>
+            </div>
+            <div>
+                <h3>📧 Email</h3>
+                <p>info@staydine.com<br>booking@staydine.com</p>
+            </div>
+            <div>
+                <h3>⏰ Hours</h3>
+                <p>Check-in: 12:00 PM<br>Check-out: 11:00 AM<br>Restaurant: 11 AM - 11 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 StayDine Hotel & Restaurant. All rights reserved.</p>
+        <p>Made with ❤️</p>
+    </footer>
+
+    <!-- Bookings List (hidden by default, toggle with button) -->
+    <section id="bookings-section" class="section">
+        <h2>My Bookings</h2>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('room-bookings')">Room Bookings</button>
+            <button class="tab-btn" onclick="showTab('table-bookings')">Table Reservations</button>
+        </div>
+        <div id="room-bookings" class="tab-content active">
+            <table id="room-bookings-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Guests</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <p id="no-room-bookings" class="empty-msg">No room bookings yet.</p>
+        </div>
+        <div id="table-bookings" class="tab-content">
+            <table id="table-bookings-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Guests</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <p id="no-table-bookings" class="empty-msg">No table reservations yet.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
